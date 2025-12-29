@@ -26,5 +26,5 @@ lalu akses menggunakan browser 👉 http://localhost:8080
 ### 1. Clone Repository
 Unduh source code proyek dan masuk ke direktori proyek.
 ```bash
-git clone <LINK_GITHUB_REPO_ANTUM_DISINI>
+git clone https://github.com/joluuk/Uas-Tugas-PSO-kel-5.git
 cd tugas-pso-kelompok5
