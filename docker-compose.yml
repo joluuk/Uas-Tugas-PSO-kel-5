@@ -1,0 +1,31 @@
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - my-network
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: kampus_db
+      MYSQL_USER: user_pso
+      MYSQL_PASSWORD: password_rahasia
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # <--- BARIS AJAIB INI
+    networks:
+      - my-network
+
+volumes:
+  db_data:
+
+networks:
+  my-network:
